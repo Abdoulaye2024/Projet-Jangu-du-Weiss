@@ -1,0 +1,9 @@
+.nav-link {
+  transition: color 0.2s ease-in-out, transform 0.2s;
+}
+
+.nav-link:hover {
+  color: #ffcc00 !important;
+  transform: scale(1.05);
+}
+ 
