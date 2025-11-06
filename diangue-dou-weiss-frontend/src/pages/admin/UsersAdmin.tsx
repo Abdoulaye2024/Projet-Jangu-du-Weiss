@@ -214,7 +214,7 @@ const UsersAdmin: React.FC = () => {
 
   return (
     <div
-      className="container mt-4 text-dark"
+      className="container mt-4 text-dark w-100"
       style={{
         background: 'linear-gradient(135deg, #dc3545, #007bff, #ffffff)',
         minHeight: '100vh',
@@ -232,7 +232,7 @@ const UsersAdmin: React.FC = () => {
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
-          <button className="btn btn-success" onClick={handleAdd}>
+          <button className="btn btn-warning text-white" onClick={handleAdd}>
             Ajouter
           </button>
         </div>

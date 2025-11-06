@@ -64,3 +64,4 @@ export declare const statistiqueService: {
 export declare const testService: {
   test: () => Promise<any>;
 };
+

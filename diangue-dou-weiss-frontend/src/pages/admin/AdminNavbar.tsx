@@ -100,24 +100,6 @@
 //           minHeight: '100vh'
 //         }}
 //       >
-//         {/* Profil en haut à droite */}
-//         {user && (
-//           <div className="d-flex justify-content-end align-items-center mb-4">
-//             <div className="d-flex align-items-center">
-//               <div
-//                 className="bg-primary rounded-circle d-flex justify-content-center align-items-center me-2"
-//                 style={{ width: '40px', height: '40px', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}
-//               >
-//                 <i className="bi bi-person-fill text-white"></i>
-//               </div>
-//               <div className="text-end">
-//                 <div className="fw-bold">{user.nom}</div>
-//                 <small className="text-muted">{user.role === 'admin' ? 'Administrateur' : 'Étudiant'}</small>
-//               </div>
-//             </div>
-//           </div>
-//         )}
-
 //         {/* Ici les pages enfants via Outlet ou contenu principal */}
 //       </main>
 //     </div>
@@ -154,22 +136,49 @@ const AdminNavbar: React.FC = () => {
       <nav
         className={`d-flex flex-column position-fixed vh-100 shadow`}
         style={{
-          width: isCollapsed ? '60px' : '220px',
-          backgroundColor: '#dc3545', // rouge principal
+          width: isCollapsed ? '60px' : '230px',
+          background: 'linear-gradient(180deg, #dc3545 0%, #007bff 100%)', // 🔥 Dégradé rouge → bleu
           color: '#fff',
           transition: 'width 0.3s',
           padding: '1rem'
         }}
       >
-        {/* Logo */}
-        <Link to="/admin/dashboard" className="d-flex align-items-center mb-4 text-decoration-none text-white">
-          <i className="bi bi-shield-lock-fill fs-3 me-2"></i>
-          {!isCollapsed && <span className="fs-5 fw-bold">Administration</span>}
+        {/* Logo / Titre */}
+        <Link to="/admin/dashboard" className="d-flex align-items-center mb-3 text-decoration-none text-white">
+          {/* Profil de l’utilisateur (juste après le titre) */}
+          {user && (
+            <div
+              className="d-flex align-items-center mb-4 p-2 rounded"
+              style={{
+                backgroundColor: 'rgba(255,255,255,0.15)',
+                transition: 'background 0.3s',
+              }}
+            >
+              <div
+                className="rounded-circle d-flex justify-content-center align-items-center me-2"
+                style={{
+                  width: '45px',
+                  height: '45px',
+                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                }}
+              >
+                <i className="bi bi-person-fill text-white fs-5"></i>
+              </div>
+              {!isCollapsed && (
+                <div>
+                  <div className="fw-bold">{user.nom}</div>
+                  <small className="text-light opacity-75">
+                    {user.role === 'admin' ? 'Administrateur' : 'Étudiant'}
+                  </small>
+                </div>
+              )}
+            </div>
+          )}
         </Link>
 
-        {/* Toggle Button */}
+        {/* Bouton Réduire / Agrandir */}
         <button
-          className="btn btn-outline-light btn-sm mb-4"
+          className="btn btn-outline-light btn-sm mb-3"
           onClick={() => setIsCollapsed(!isCollapsed)}
           title="Réduire / Agrandir"
           type="button"
@@ -185,18 +194,17 @@ const AdminNavbar: React.FC = () => {
             { path: '/admin/cours', label: 'Cours', icon: 'bi-play-btn' },
             { path: '/admin/quiz', label: 'Quiz', icon: 'bi-question-circle' },
             { path: '/admin/paiements', label: 'Paiements', icon: 'bi-credit-card' },
-            { path: '/accueil', label: 'Accueil', icon: 'bi-house' } // lien vers espace utilisateur
+            { path: '/accueil', label: 'Accueil', icon: 'bi-house' },
           ].map((item) => (
             <li key={item.path} className="mb-2">
               <Link
                 to={item.path}
-                className={`nav-link d-flex align-items-center text-white ${
-                  isActive(item.path) ? 'bg-primary' : ''
-                }`}
+                className={`nav-link d-flex align-items-center text-white ${isActive(item.path) ? 'bg-primary' : ''
+                  }`}
                 style={{
                   borderRadius: '0.375rem',
                   padding: '0.5rem 0.75rem',
-                  transition: 'background-color 0.2s'
+                  transition: 'background-color 0.2s',
                 }}
               >
                 <i className={`bi ${item.icon} me-2`}></i>
@@ -208,7 +216,7 @@ const AdminNavbar: React.FC = () => {
 
         <hr className="text-light" />
 
-        {/* Bouton Déconnexion directement dans la sidebar */}
+        {/* Déconnexion */}
         <button
           type="button"
           className="btn btn-outline-light w-100 d-flex align-items-center justify-content-start mt-auto"
@@ -223,14 +231,13 @@ const AdminNavbar: React.FC = () => {
       <main
         className="flex-grow-1"
         style={{
-          marginLeft: isCollapsed ? '60px' : '220px',
+          marginLeft: isCollapsed ? '60px' : '230px',
           transition: 'margin-left 0.3s',
           padding: '20px',
-          minHeight: '100vh'
+          minHeight: '100vh',
+          backgroundColor: '#f8f9fa'
         }}
-      >
-        {/* Ici les pages enfants via Outlet ou contenu principal */}
-      </main>
+      ></main>
     </div>
   );
 };

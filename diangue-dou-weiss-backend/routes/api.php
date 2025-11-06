@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseController;
-use App\Http\Controllers\QuizController;
+use App\Http\Controllers\QuizzesController ;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\DashboardController;
 
@@ -69,19 +69,25 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/users/{id}', [UserController::class, 'update']); // ✅ Correction ici
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
 
-    // 🔹 Cours
-    Route::get('/courses', [CourseController::class, 'index']);
-    Route::post('/courses', [CourseController::class, 'store']);
-    Route::get('/courses/{id}', [CourseController::class, 'show']);
-    Route::put('/courses/{id}', [CourseController::class, 'update']);
-    Route::delete('/courses/{id}', [CourseController::class, 'destroy']);
+    // // 🔹 Cours
+    // Route::get('/courses', [CourseController::class, 'index']);
+    // Route::get('/courses/{id}', [CourseController::class, 'show']);
+    // Route::post('/courses', [CourseController::class, 'store']);
+    // Route::put('/courses/{id}', [CourseController::class, 'update']);
+    // Route::delete('/courses/{id}', [CourseController::class, 'destroy']);
+   Route::apiResource('courses', CourseController::class);
 
     // 🔹 Quiz
-    Route::get('/quizzes', [QuizController::class, 'index']);
-    Route::post('/quizzes', [QuizController::class, 'store']);
-    Route::get('/quizzes/{id}', [QuizController::class, 'show']);
-    Route::put('/quizzes/{id}', [QuizController::class, 'update']);
-    Route::delete('/quizzes/{id}', [QuizController::class, 'destroy']);
+    // Route::get('/quizzes', [QuizController::class, 'index']);
+    // Route::post('/quizzes', [QuizController::class, 'store']);
+    // Route::get('/quizzes/{id}', [QuizController::class, 'show']);
+    // Route::put('/quizzes/{id}', [QuizController::class, 'update']);
+    // Route::delete('/quizzes/{id}', [QuizController::class, 'destroy']);
+    // Routes standards pour les quizzes
+    Route::apiResource('quizzes', QuizzesController::class);
+
+    // Route supplémentaire pour récupérer les quizzes par cours
+    Route::get('/courses/{courseId}/quizzes', [QuizzesController::class, 'getByCourse']);
 
     // 🔹 Paiement
     Route::get('/payments', [PaymentController::class, 'index']);
