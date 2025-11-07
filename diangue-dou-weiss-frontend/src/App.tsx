@@ -8,7 +8,7 @@ import { AuthContext } from './context/AuthContext';
 import NavBar from './components/NavBar';
 import VideoPlayer from './components/VideoPlayer';
 import QuizPage from './components/QuizPage';
-import CourseQuizzes from './components/CourseQuizzes';
+// import CourseQuizzes from './components/CourseQuizzes';
 
 // Pages utilisateur
 import Accueil from './pages/user/Accueil';
@@ -174,7 +174,7 @@ const App: React.FC = () => {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/quizzes"
           element={
             <ProtectedRoute>
@@ -183,7 +183,7 @@ const App: React.FC = () => {
               </FullScreenLayout>
             </ProtectedRoute>
           }
-        />
+        /> */}
 
         {/* Routes administrateur protégées via AdminLayout */}
         <Route
